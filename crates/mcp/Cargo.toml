@@ -1,0 +1,22 @@
+[package]
+name = "cmx-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cmx-core = { path = "../core" }
+async-trait = "0.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.0", features = ["full"] }
+anyhow = "1.0"
+tracing = "0.1"
+
+# MCP protocol related
+rmcp = { version = "0.1", features = ["server"] }
+
+# HTTP server related
+axum = { version = "0.7", features = ["ws"] }
+tower-http = { version = "0.5", features = ["cors"] }
+futures = "0.3"
